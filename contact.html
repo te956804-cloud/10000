@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Support | Skyport</title>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .page-header {
+            background-color: var(--primary-navy);
+            color: var(--bg-white);
+            padding: 10rem 0 5rem;
+            text-align: center;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 4rem;
+            margin-top: -3rem;
+            /* overlap header slightly */
+        }
+
+        .contact-info-card {
+            background: var(--bg-white);
+            padding: 3rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+            z-index: 10;
+        }
+
+        .contact-info-card h3 {
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--accent-blue);
+            margin-top: 0.25rem;
+        }
+
+        .contact-form-container {
+            background: var(--bg-white);
+            padding: 3rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+            z-index: 10;
+        }
+
+        .contact-form-container h3 {
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        @media(max-width: 900px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+
+    <!-- Navigation -->
+    <nav class="navbar scanned">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-plane-up"></i> Sky<span>port</span>
+            </a>
+
+            <button class="hamburger">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="solutions.html">Solutions</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="dashboard.html" class="btn btn-primary">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="page-header">
+        <div class="container">
+            <h1 style="font-size: 3.5rem;">We're Here to Help</h1>
+        </div>
+    </header>
+
+    <!-- Content -->
+    <main class="section" style="padding-top: 0;">
+        <div class="container contact-grid">
+
+            <!-- Info -->
+            <div class="contact-info-card">
+                <h3>Get in Touch</h3>
+
+                <div class="contact-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>
+                        <strong>Global Headquarters</strong><br>
+                        100 Skyport Way<br>
+                        Level 42, Tech District<br>
+                        San Francisco, CA 94105
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <div>
+                        <strong>Email Us</strong><br>
+                        <a href="mailto:support@skyport.tech"
+                            style="color:var(--text-muted)">support@skyport.tech</a><br>
+                        <a href="mailto:sales@skyport.tech" style="color:var(--text-muted)">sales@skyport.tech</a>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <div>
+                        <strong>Call Us</strong><br>
+                        <span style="color:var(--text-muted)">+1 (800) 555-0199</span><br>
+                        <small>24/7 Developer Support</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <div class="contact-form-container">
+                <h3>Drop us a message</h3>
+                <form action="#" method="POST">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>First Name</label>
+                            <input type="text" placeholder="Jane" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name</label>
+                            <input type="text" placeholder="Doe" required>
+                        </div>
+                        <div class="form-group full">
+                            <label>Email Address</label>
+                            <input type="email" placeholder="jane.doe@company.com" required>
+                        </div>
+                        <div class="form-group full">
+                            <label>Topic</label>
+                            <select>
+                                <option>API Sales Inquiry</option>
+                                <option>Technical Support</option>
+                                <option>Billing & Accounts</option>
+                                <option>Partnerships</option>
+                            </select>
+                        </div>
+                        <div class="form-group full">
+                            <label>Message</label>
+                            <textarea placeholder="How can we help you today?" required></textarea>
+                        </div>
+                        <div class="form-group full">
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="margin-bottom: 1.5rem;">
+                        <i class="fa-solid fa-plane-up"></i> Sky<span>port</span>
+                    </a>
+                    <p>Powering the next generation of travel retailing with unmatched technology and content.</p>
+                </div>
+                <!-- footer links omitted for brevity in template reuse -->
+            </div>
+            <div class="footer-bottom">
+                &copy;
+                <script>document.write(new Date().getFullYear())</script> Skyport Technologies Inc. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.querySelector('.navbar').style.background = 'var(--primary-navy)';
+    </script>
+</body>
+
+</html>

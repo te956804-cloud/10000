@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Skyport</title>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .page-header {
+            background-color: var(--primary-navy);
+            color: var(--bg-white);
+            padding: 10rem 0 5rem;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .mission-section {
+            padding: 6rem 0;
+            background: var(--bg-white);
+            text-align: center;
+        }
+
+        .mission-section h2 {
+            font-size: 2.5rem;
+            color: var(--accent-blue);
+            margin-bottom: 2rem;
+        }
+
+        .mission-section p {
+            font-size: 1.25rem;
+            color: var(--text-charcoal);
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .image-banner {
+            height: 400px;
+            background-image: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=1740&auto=format&fit=crop');
+            /* Modern office */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            /* Parallax effect */
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar scanned">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-plane-up"></i> Sky<span>port</span>
+            </a>
+
+            <button class="hamburger">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="solutions.html">Solutions</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="dashboard.html" class="btn btn-primary">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="page-header">
+        <div class="container">
+            <h1>About Skyport</h1>
+            <p style="font-size: 1.25rem; opacity: 0.9; max-width: 600px; margin: 0 auto;">Transforming the business of
+                travel through technological innovation and human connection.</p>
+        </div>
+    </header>
+
+    <!-- Mission -->
+    <section class="mission-section">
+        <div class="container">
+            <h2>Our Mission</h2>
+            <p>
+                At Skyport, we believe travel shouldn't be constrained by legacy systems. Our mission is to democratize
+                access to global travel inventory through intuitive, blazingly fast APIs and modern retailing platforms.
+                We bridge the gap between airlines, hotels, and the travel sellers of the future.
+            </p>
+        </div>
+    </section>
+
+    <!-- Image Banner Parallax -->
+    <div class="image-banner"></div>
+
+    <!-- Stats -->
+    <section class="data-strip" style="border-top: none;">
+        <div class="container">
+            <div class="stat-item">
+                <h4>2012</h4>
+                <p>Year Founded</p>
+            </div>
+            <div class="stat-item">
+                <h4>1,200+</h4>
+                <p>Global Employees</p>
+            </div>
+            <div class="stat-item">
+                <h4>180</h4>
+                <p>Countries Served</p>
+            </div>
+            <div class="stat-item">
+                <h4>$2B+</h4>
+                <p>Annual Value Processed</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="margin-bottom: 1.5rem;">
+                        <i class="fa-solid fa-plane-up"></i> Sky<span>port</span>
+                    </a>
+                    <p>Powering the next generation of travel retailing with unmatched technology and content.</p>
+                </div>
+                <!-- ... Same footer links ... -->
+                <div class="footer-col">
+                    <h5>Products</h5>
+                    <ul>
+                        <li><a href="#">Flight API</a></li>
+                        <li><a href="#">Hotel Distribution</a></li>
+                        <li><a href="#">Retailing Desktop</a></li>
+                        <li><a href="#">Data Insights</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Company</h5>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Newsroom</a></li>
+                        <li><a href="#">Partners</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Support</h5>
+                    <ul>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#">Developer Portal</a></li>
+                        <li><a href="#">System Status</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy;
+                <script>document.write(new Date().getFullYear())</script> Skyport Technologies Inc. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.querySelector('.navbar').style.background = 'var(--primary-navy)';
+    </script>
+</body>
+
+</html>

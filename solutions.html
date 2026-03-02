@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solutions & APIs | Skyport</title>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .page-header {
+            background-color: var(--primary-navy);
+            color: var(--bg-white);
+            padding: 10rem 0 5rem;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .api-card {
+            display: flex;
+            background: var(--bg-white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+            margin-bottom: 3rem;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+
+        .api-image {
+            flex: 0 0 40%;
+            background-position: center;
+            background-size: cover;
+        }
+
+        .api-content {
+            padding: 3rem;
+            flex: 1;
+        }
+
+        .api-content h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary-navy);
+        }
+
+        .api-content p {
+            margin-bottom: 1.5rem;
+            color: var(--text-muted);
+            font-size: 1.125rem;
+        }
+
+        .api-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .api-features li {
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .api-features li::before {
+            content: '\f00c';
+            font-family: 'FontAwesome';
+            position: absolute;
+            left: 0;
+            color: var(--accent-blue);
+        }
+
+        @media(max-width: 900px) {
+            .api-card {
+                flex-direction: column;
+            }
+
+            .api-image {
+                min-height: 250px;
+            }
+
+            .api-features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar scanned">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-plane-up"></i> Sky<span>port</span>
+            </a>
+
+            <button class="hamburger">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="solutions.html">Solutions</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="dashboard.html" class="btn btn-primary">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="page-header">
+        <div class="container">
+            <h1>Our Solutions & APIs</h1>
+            <p style="font-size: 1.25rem; opacity: 0.9; max-width: 600px; margin: 0 auto;">Build the next generation of
+                travel applications using our comprehensive developer tools and modular APIs.</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="section bg-light">
+        <div class="container">
+
+            <div class="api-card">
+                <div class="api-image"
+                    style="background-image: url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=1000&auto=format&fit=crop');">
+                </div>
+                <div class="api-content">
+                    <h3>Flight Details API</h3>
+                    <p>Access real-time schedules, pricing, and availability for over 400 global airlines. Full NDC
+                        alignment ensures you get rich content including seat maps and ancillary baggage fees directly.
+                    </p>
+                    <ul class="api-features">
+                        <li>Sub-second search responses</li>
+                        <li>NDC Support</li>
+                        <li>Branded Fares Grouping</li>
+                        <li>Multi-city routing</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">View Documentation</a>
+                </div>
+            </div>
+
+            <div class="api-card">
+                <div class="api-image"
+                    style="background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1000&auto=format&fit=crop');">
+                </div>
+                <div class="api-content">
+                    <h3>Lodging & Hotel API</h3>
+                    <p>Integrate directly with over 1 million properties worldwide. From luxury resorts to boutique
+                        bed-and-breakfasts, our standardized response formats make hotel booking seamless.</p>
+                    <ul class="api-features">
+                        <li>Standardized Amenities List</li>
+                        <li>High-res property images</li>
+                        <li>Flexible cancellation policies</li>
+                        <li>Geo-coordinate search</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">View Documentation</a>
+                </div>
+            </div>
+
+            <div class="api-card">
+                <div class="api-image"
+                    style="background-image: url('https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?q=80&w=1000&auto=format&fit=crop');">
+                </div>
+                <div class="api-content">
+                    <h3>Ground Transportation API</h3>
+                    <p>Global car rental inventory from major suppliers and rail connections across Europe and Asia, all
+                        consolidated into a single point of sale.</p>
+                    <ul class="api-features">
+                        <li>Real-time vehicle availability</li>
+                        <li>Cross-border rail ticketing</li>
+                        <li>Airport transfer integrations</li>
+                        <li>Dynamic pricing rules</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">View Documentation</a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="margin-bottom: 1.5rem;">
+                        <i class="fa-solid fa-plane-up"></i> Sky<span>port</span>
+                    </a>
+                    <p>Powering the next generation of travel retailing with unmatched technology and content.</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Products</h5>
+                    <ul>
+                        <li><a href="#">Flight API</a></li>
+                        <li><a href="#">Hotel Distribution</a></li>
+                        <li><a href="#">Retailing Desktop</a></li>
+                        <li><a href="#">Data Insights</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Company</h5>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Newsroom</a></li>
+                        <li><a href="#">Partners</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Support</h5>
+                    <ul>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#">Developer Portal</a></li>
+                        <li><a href="#">System Status</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy;
+                <script>document.write(new Date().getFullYear())</script> Skyport Technologies Inc. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <!-- Add sticky nav manually for inner pages if needed, though scroll will handle it -->
+    <script>
+        document.querySelector('.navbar').style.background = 'var(--primary-navy)';
+    </script>
+</body>
+
+</html>

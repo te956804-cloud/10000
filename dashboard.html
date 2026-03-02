@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Skyport</title>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Sidebar Dashboard Layout overrides */
+        body {
+            background-color: #f1f5f9;
+        }
+
+        .dashboard-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 260px;
+            background: var(--primary-navy);
+            color: var(--bg-white);
+            padding: 2rem;
+            position: fixed;
+            height: 100vh;
+        }
+
+        .sidebar .logo {
+            margin-bottom: 3rem;
+            display: block;
+        }
+
+        .sidebar ul {
+            margin-bottom: 2rem;
+        }
+
+        .sidebar ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar ul li a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem 1rem;
+            color: #94a3b8;
+            border-radius: 8px;
+        }
+
+        .sidebar ul li a:hover,
+        .sidebar ul li a.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--bg-white);
+        }
+
+        .main-content {
+            margin-left: 260px;
+            flex: 1;
+            padding: 2rem 3rem;
+        }
+
+        .dash-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-blue);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Dashboard Cards */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .metric-card {
+            background: var(--bg-white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #e2e8f0;
+        }
+
+        .metric-card h4 {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-card .value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-navy);
+        }
+
+        .metric-card .trend.up {
+            color: #10b981;
+        }
+
+        /* Table */
+        .recent-bookings {
+            background: var(--bg-white);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+        }
+
+        .recent-bookings h3 {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 1rem 2rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #f8fafc;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status.confirmed {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status.pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        @media(max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .sidebar.show {
+                transform: translateX(0);
+                z-index: 1000;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 1rem;
+            }
+
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-plane-up"></i> Sky<span>port</span>
+            </a>
+
+            <ul>
+                <li><a href="#" class="active"><i class="fa-solid fa-chart-line"></i> Overview</a></li>
+                <li><a href="#"><i class="fa-solid fa-ticket"></i> Bookings</a></li>
+                <li><a href="#"><i class="fa-solid fa-code"></i> API Keys</a></li>
+                <li><a href="#"><i class="fa-solid fa-file-invoice"></i> Billing</a></li>
+                <li><a href="#"><i class="fa-solid fa-gear"></i> Settings</a></li>
+            </ul>
+
+            <a href="index.html"
+                style="color: #94a3b8; margin-top: auto; display: block; position: absolute; bottom: 2rem;">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out
+            </a>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="dash-header">
+                <div>
+                    <h2>Welcome back, Admin</h2>
+                    <p class="text-muted">Here's what's happening with your API usage today.</p>
+                </div>
+                <div class="user-profile">
+                    <div class="avatar">AD</div>
+                </div>
+            </header>
+
+            <!-- Metrics -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <h4>Total API Calls (Today)</h4>
+                    <div class="value">24,592</div>
+                    <div class="trend up"><i class="fa-solid fa-arrow-up"></i> 12% vs yesterday</div>
+                </div>
+                <div class="metric-card">
+                    <h4>Confirmed Bookings</h4>
+                    <div class="value">142</div>
+                    <div class="trend up"><i class="fa-solid fa-arrow-up"></i> 5% vs yesterday</div>
+                </div>
+                <div class="metric-card">
+                    <h4>Revenue Processed</h4>
+                    <div class="value">$84,200</div>
+                    <div class="trend up"><i class="fa-solid fa-arrow-up"></i> 18% vs yesterday</div>
+                </div>
+            </div>
+
+            <!-- Recent Bookings Table -->
+            <div class="recent-bookings">
+                <h3>Recent Transactions</h3>
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Booking Ref</th>
+                                <th>Type</th>
+                                <th>Customer</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>#HK829U</strong></td>
+                                <td><i class="fa-solid fa-plane text-muted"></i> Flight</td>
+                                <td>John Smith</td>
+                                <td>$450.00</td>
+                                <td><span class="status confirmed">Confirmed</span></td>
+                                <td>Oct 24, 2026</td>
+                            </tr>
+                            <tr>
+                                <td><strong>#HT771X</strong></td>
+                                <td><i class="fa-solid fa-building text-muted"></i> Hotel</td>
+                                <td>Emma Davis</td>
+                                <td>$1,200.00</td>
+                                <td><span class="status pending">Pending</span></td>
+                                <td>Oct 24, 2026</td>
+                            </tr>
+                            <tr>
+                                <td><strong>#CR992B</strong></td>
+                                <td><i class="fa-solid fa-car text-muted"></i> Car</td>
+                                <td>Michael Zhang</td>
+                                <td>$180.00</td>
+                                <td><span class="status confirmed">Confirmed</span></td>
+                                <td>Oct 23, 2026</td>
+                            </tr>
+                            <tr>
+                                <td><strong>#HK110M</strong></td>
+                                <td><i class="fa-solid fa-plane text-muted"></i> Flight</td>
+                                <td>Sarah Jenkins</td>
+                                <td>$890.00</td>
+                                <td><span class="status confirmed">Confirmed</span></td>
+                                <td>Oct 23, 2026</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+</body>
+
+</html>
